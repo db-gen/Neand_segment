@@ -23,3 +23,4 @@
 *.exe
 list_snips*.txt
 to.keep*.txt
+!to.keep_4.txt

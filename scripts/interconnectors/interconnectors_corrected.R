@@ -4,7 +4,7 @@
 ########## inputs
 geno_file      = "D:/Documents/TEMP1/temp/CentralData/Central_8Msnp/RanisFinal/RanisFinal_v01"   # full dataset, only read
 CHR            = 11
-keep_file      = "D:/AI/R_Studio/to.keep_4.txt"            # samples to extract; lines starting with # are skipped
+keep_file      = "D:/AI/R_Studio/Neand_segment/to.keep_4.txt"   # samples to extract; lines starting with # are skipped
 Direct_Path_hp = "D:/AI/R_Studio/Direct_Path_hp"           # results folder
 plink_exe      = "D:/AI/R_Studio/plink.exe"
 plink_memory   = 4000                                      # MB

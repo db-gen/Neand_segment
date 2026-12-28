@@ -9,9 +9,11 @@ The genotype data and PLINK are **not** included in this repository.
 | Software | Tested with | Notes |
 |---|---|---|
 | R | 4.1.2 | RStudio is optional |
-| PLINK 1.9 | 1.90b6.24 | `plink.exe` |
-| PLINK 2 | 2.00a5 | `plink2.exe` |
+| [PLINK 1.9](https://www.cog-genomics.org/plink/1.9/) | 1.90b6.24 | `plink.exe` |
+| [PLINK 2](https://www.cog-genomics.org/plink/2.0/) | 2.00a5 | `plink2.exe` |
 | Python 3 | 3.12 | only for the PCA web page; no extra packages |
+
+On the PLINK pages, download the Windows 64-bit version, unzip it, and put `plink.exe` and `plink2.exe` in the folder shown below. Both are needed. The pages offer newer versions than the ones tested here.
 
 R packages:
 
@@ -32,9 +34,9 @@ D:/AI/R_Studio/
 ├── plink.exe
 ├── plink2.exe
 ├── list_snips.txt          made by update_list_snips.R
-├── to.keep_4.txt           samples for the interconnectors scripts (family ID, sample ID)
 └── Neand_segment/          this repository
     ├── Neand_segment.Rproj
+    ├── to.keep_4.txt       samples for the interconnectors scripts (family ID, sample ID)
     └── scripts/
 ```
 
