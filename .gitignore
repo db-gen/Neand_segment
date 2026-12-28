@@ -1,0 +1,25 @@
+# RStudio
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+
+# Genotype data, results and programs: never upload
+*.bed
+*.bim
+*.fam
+*.ped
+*.map
+*.tped
+*.tfam
+*.pgen
+*.pvar
+*.psam
+*.log
+*.nosex
+*.csv
+*.pdf
+*.png
+*.exe
+list_snips*.txt
+to.keep*.txt
