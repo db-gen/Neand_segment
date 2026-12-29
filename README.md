@@ -1,6 +1,6 @@
 # Neand_segment
 
-R scripts for looking at Neanderthal-like segments in a PLINK genotype dataset of present-day, ancient and archaic human genomes. One script, `run_all_steps.R`, runs all the steps in order. A separate script makes a PCA of a chromosome or region, for this or any other PLINK dataset.
+R scripts for looking at Neanderthal-like segments in a PLINK genotype dataset of present-day, ancient and archaic human genomes. One script, `run_all_steps.R`, runs all the steps in order. Separate scripts make a PCA of a chromosome or region, for this or any other PLINK dataset, and find Neanderthal segments in each sample.
 
 The genotype data and PLINK are **not** included in this repository.
 
@@ -20,7 +20,7 @@ On the PLINK pages, download the Windows 64-bit version, unzip it, and put `plin
 R packages:
 
 ```r
-install.packages(c("tidyverse", "plotly", "htmlwidgets"))
+install.packages(c("tidyverse", "plotly", "htmlwidgets", "data.table"))
 ```
 
 The dataset is a set of PLINK files (`RanisFinal_v01.bed`, `.bim`, `.fam`), build 37 / hg19. Variants are named `chromosome_position`, such as `11_110078888`. The scripts only read it.
@@ -37,7 +37,8 @@ D:/AI/R_Studio/
     ├── to.keep_4.txt       samples used to choose the variants (family ID, sample ID)
     ├── Ref_8.txt           reference samples for script 5
     └── scripts/
-        └── PCA/
+        ├── PCA/
+        └── segments/
 ```
 
 ## How to run
@@ -107,6 +108,24 @@ For another dataset, set `geno_file`, and either `groups_file <- ""` or your own
 
 Each run saves `groups_used.txt` in the results folder, which you can copy and edit.
 
+## Neanderthal segments in each sample
+
+These scripts are separate from the steps above. They use variants whose derived allele has two copies in all three Neanderthals and is rare in an African reference panel, and find runs of them in each sample.
+
+| File in `scripts/segments` | What it does |
+|---|---|
+| `1_segments_chr11_centromere.R` | Segments around the chromosome 11 centromere in all samples, carriers by group, and comparison with reference genomes |
+| `2_segments_all_autosomes.R` | Segments on all autosomes of the present-day genomes, ranked by length. Takes several minutes |
+| `settings_segments.R` | Dataset, reference samples and thresholds for both scripts |
+| `segment_functions.R` | Shared functions; not run on its own |
+
+```r
+source("D:/AI/R_Studio/Neand_segment/scripts/segments/1_segments_chr11_centromere.R")
+source("D:/AI/R_Studio/Neand_segment/scripts/segments/2_segments_all_autosomes.R")
+```
+
+Results go to `D:/AI/R_Studio/<dataset>_chr11_segments` and `D:/AI/R_Studio/<dataset>_autosome_segments`. The scripts use the groups file in `scripts/PCA`. Script 1 has sample and population names from RanisFinal_v01 near the top; change them for another dataset. Don't run other large analyses at the same time, because PLINK can run out of memory.
+
 ## On another computer
 
 Change these paths if your folders are different:
@@ -115,6 +134,7 @@ Change these paths if your folders are different:
 - `3_tped_A_corrected.R`: `plink2_exe`
 - `5_Comp_8_Major_Minor_same_order.R`: `ref_file`
 - `PCA/pca_any_dataset_no_LD.R`: `geno_file`, `groups_file`, `work_dir`, `page_script`. `PCA/pca_any_chromosome_no_LD.R`: `geno_file`, `work_dir`, `site`
+- `segments/settings_segments.R`: `geno_file`, `groups_file`, `plink2_exe`, `out_root`. In both numbered scripts in `segments`: `script_dir`
 - `8_Update_list_snips.R`: `plink2_exe`. `list_file` must stay in the `Direct_Path_hp` folder
 
 ## Good to know
