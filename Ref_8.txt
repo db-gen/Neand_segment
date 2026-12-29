@@ -1,0 +1,9 @@
+Ref_0	Chimp
+Ref_1	Vindija33.19.DG
+Ref_2	Ust_Ishim.DG
+Ref_3	flo023.SG
+Ref_4	Mota.SG
+Ref_5	baa001.SG
+Ref_6	I4438.SG
+Ref_7	HGDP00474
+Ref_8	HG03100

@@ -6,6 +6,7 @@
 
 
 ########## inputs
+rm(list = ls())
 setwd("D:/AI/R_Studio")
 geno_file      = "D:/Documents/TEMP1/temp/CentralData/Central_8Msnp/RanisFinal/RanisFinal_v01"   # full dataset, only read
 CHR            = 11

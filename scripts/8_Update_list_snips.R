@@ -1,7 +1,7 @@
 # Fills list_snips.txt with every variant between two positions on one chromosome.
 #
 # In RStudio:   change the three inputs, then  source("D:/AI/R_Studio/Neand_segment/scripts/8_Update_list_snips.R")
-# In PowerShell: Rscript 8_Update_list_snips.R CHR LOWER UPPER
+# geno_file comes from run_all_steps.R; to run this script alone, turn on its geno_file line below
 
 ########## inputs
 # CHR        = 11
@@ -20,12 +20,12 @@
 
 
 CHR        =11
-lower_snip = 48000000 
+lower_snip = 45000000 
 upper_snip = 57000000
 
 
 list_file  = "Direct_Path_hp/list_snips.txt"
-geno_file  = "D:/Documents/TEMP1/temp/CentralData/Central_8Msnp/RanisFinal/RanisFinal_v01"      # only read
+# geno_file  = "D:/Documents/TEMP1/temp/CentralData/Central_8Msnp/RanisFinal/RanisFinal_v01"      # only read
 plink2_exe = "D:/AI/R_Studio/plink2.exe"
 
 # Values given on the command line replace the inputs above

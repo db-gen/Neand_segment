@@ -1,0 +1,280 @@
+name	group	role
+Aari.DG	Sub-Saharan Africa	axes
+Agaw.DG	Sub-Saharan Africa	axes
+Amhara.DG	Sub-Saharan Africa	axes
+Baka.DG	Sub-Saharan Africa	axes
+Bakola.DG	Sub-Saharan Africa	axes
+BantuHerero.DG	Sub-Saharan Africa	axes
+BantuKenya.DG	Sub-Saharan Africa	axes
+BantuTswana.DG	Sub-Saharan Africa	axes
+Bedzan.DG	Sub-Saharan Africa	axes
+Biaka.DG	Sub-Saharan Africa	axes
+Bulala.DG	Sub-Saharan Africa	axes
+Dinka.DG	Sub-Saharan Africa	axes
+Elmolo.DG	Sub-Saharan Africa	axes
+Esan.DG	Sub-Saharan Africa	axes
+Fulani.DG	Sub-Saharan Africa	axes
+Gambian.DG	Sub-Saharan Africa	axes
+Hadza.DG	Sub-Saharan Africa	axes
+Igbo.DG	Sub-Saharan Africa	axes
+Iraqw.DG	Sub-Saharan Africa	axes
+Ju_hoan_North.DG	Sub-Saharan Africa	axes
+Kaba.DG	Sub-Saharan Africa	axes
+Khomani_San.DG	Sub-Saharan Africa	axes
+Kikuyu.DG	Sub-Saharan Africa	axes
+Kongo.DG	Sub-Saharan Africa	axes
+Laka.DG	Sub-Saharan Africa	axes
+Lemande.DG	Sub-Saharan Africa	axes
+Luhya.DG	Sub-Saharan Africa	axes
+Luo.DG	Sub-Saharan Africa	axes
+Mada.DG	Sub-Saharan Africa	axes
+Mandenka.DG	Sub-Saharan Africa	axes
+Masai.DG	Sub-Saharan Africa	axes
+Mbuti.DG	Sub-Saharan Africa	axes
+Mende.DG	Sub-Saharan Africa	axes
+Mursi.DG	Sub-Saharan Africa	axes
+Ngumba.DG	Sub-Saharan Africa	axes
+Ogiek.DG	Sub-Saharan Africa	axes
+Rendille.DG	Sub-Saharan Africa	axes
+Sandawe.DG	Sub-Saharan Africa	axes
+Sengwer.DG	Sub-Saharan Africa	axes
+Somali.DG	Sub-Saharan Africa	axes
+Tikar_South.DG	Sub-Saharan Africa	axes
+Yoruba.DG	Sub-Saharan Africa	axes
+Abkhasian.DG	West Asia & N. Africa	axes
+Adygei.DG	West Asia & N. Africa	axes
+Armenian.DG	West Asia & N. Africa	axes
+BedouinB.DG	West Asia & N. Africa	axes
+Chechen.DG	West Asia & N. Africa	axes
+Druze.DG	West Asia & N. Africa	axes
+Georgian.DG	West Asia & N. Africa	axes
+Iranian.DG	West Asia & N. Africa	axes
+Iraqi_Jew.DG	West Asia & N. Africa	axes
+Jordanian.DG	West Asia & N. Africa	axes
+Lezgin.DG	West Asia & N. Africa	axes
+Mozabite.DG	West Asia & N. Africa	axes
+North_Ossetian.DG	West Asia & N. Africa	axes
+Palestinian.DG	West Asia & N. Africa	axes
+Saharawi.DG	West Asia & N. Africa	axes
+Samaritan.DG	West Asia & N. Africa	axes
+Turkish.DG	West Asia & N. Africa	axes
+Yemenite_Jew.DG	West Asia & N. Africa	axes
+Albanian.DG	Europe	axes
+Basque.DG	Europe	axes
+Bergamo.DG	Europe	axes
+Bulgarian.DG	Europe	axes
+Crete.DG	Europe	axes
+Czech.DG	Europe	axes
+English.DG	Europe	axes
+Estonian.DG	Europe	axes
+Finnish.DG	Europe	axes
+French.DG	Europe	axes
+Greek.DG	Europe	axes
+Hungarian.DG	Europe	axes
+Icelandic.DG	Europe	axes
+Norwegian.DG	Europe	axes
+Orcadian.DG	Europe	axes
+Polish.DG	Europe	axes
+Russian.DG	Europe	axes
+Saami.DG	Europe	axes
+Sardinian.DG	Europe	axes
+Spanish.DG	Europe	axes
+Tuscan.DG	Europe	axes
+Balochi.DG	Central & South Asia	axes
+Bengali.DG	Central & South Asia	axes
+Brahmin.DG	Central & South Asia	axes
+Brahui.DG	Central & South Asia	axes
+Burusho.DG	Central & South Asia	axes
+Hazara.DG	Central & South Asia	axes
+Irula.DG	Central & South Asia	axes
+Kalash.DG	Central & South Asia	axes
+Kapu.DG	Central & South Asia	axes
+Kashmiri_Pandit.DG	Central & South Asia	axes
+Kharia.DG	Central & South Asia	axes
+Khonda_Dora.DG	Central & South Asia	axes
+Kurumba.DG	Central & South Asia	axes
+Kusunda.DG	Central & South Asia	axes
+Kyrgyz.DG	Central & South Asia	axes
+Madiga.DG	Central & South Asia	axes
+Makrani.DG	Central & South Asia	axes
+Mala.DG	Central & South Asia	axes
+Onge.DG	Central & South Asia	axes
+Pathan.DG	Central & South Asia	axes
+Punjabi.DG	Central & South Asia	axes
+Relli.DG	Central & South Asia	axes
+Sindhi.DG	Central & South Asia	axes
+Tajik.DG	Central & South Asia	axes
+Uygur.DG	Central & South Asia	axes
+Yadava.DG	Central & South Asia	axes
+Onge.SG	Central & South Asia	place
+Ami.DG	East & SE Asia	axes
+Atayal.DG	East & SE Asia	axes
+Burmese.DG	East & SE Asia	axes
+Cambodian.DG	East & SE Asia	axes
+Dai.DG	East & SE Asia	axes
+Daur.DG	East & SE Asia	axes
+Dusun.DG	East & SE Asia	axes
+Han.DG	East & SE Asia	axes
+Hezhen.DG	East & SE Asia	axes
+Igorot.DG	East & SE Asia	axes
+Japanese.DG	East & SE Asia	axes
+Kinh.DG	East & SE Asia	axes
+Korean.DG	East & SE Asia	axes
+Lahu.DG	East & SE Asia	axes
+Miao.DG	East & SE Asia	axes
+Mongol.DG	East & SE Asia	axes
+Naxi.DG	East & SE Asia	axes
+Oroqen.DG	East & SE Asia	axes
+She.DG	East & SE Asia	axes
+Sherpa.DG	East & SE Asia	axes
+Thai.DG	East & SE Asia	axes
+Tibetan.DG	East & SE Asia	axes
+Tu.DG	East & SE Asia	axes
+Tujia.DG	East & SE Asia	axes
+Xibo.DG	East & SE Asia	axes
+Yi.DG	East & SE Asia	axes
+Aleut.DG	Siberia & Arctic	axes
+Altaian.DG	Siberia & Arctic	axes
+Chukchi.DG	Siberia & Arctic	axes
+Eskimo_Chaplin.DG	Siberia & Arctic	axes
+Eskimo_Naukan.DG	Siberia & Arctic	axes
+Eskimo_Sireniki.DG	Siberia & Arctic	axes
+Even.DG	Siberia & Arctic	axes
+Itelman.DG	Siberia & Arctic	axes
+Mansi.DG	Siberia & Arctic	axes
+Tubalar.DG	Siberia & Arctic	axes
+Ulchi.DG	Siberia & Arctic	axes
+Yakut.DG	Siberia & Arctic	axes
+Chane.DG	Americas	axes
+Chipewyan.DG	Americas	axes
+Cree.DG	Americas	axes
+Karitiana.DG	Americas	axes
+Mayan.DG	Americas	axes
+Mixe.DG	Americas	axes
+Mixtec.DG	Americas	axes
+Nahua.DG	Americas	axes
+Piapoco.DG	Americas	axes
+Pima.DG	Americas	axes
+Quechua.DG	Americas	axes
+Surui.DG	Americas	axes
+Tlingit.DG	Americas	axes
+Zapotec.DG	Americas	axes
+Australian.DG	Oceania	axes
+Bougainville.DG	Oceania	axes
+Hawaiian.DG	Oceania	axes
+Maori.DG	Oceania	axes
+Papuan.DG	Oceania	axes
+Papuan_lowestAustronesian.DG	Oceania	axes
+Armenia_Areni_C.SG	Ancient human	place
+Armenia_EBA_KuraAraxes.SG	Ancient human	place
+Australia_NQueensland_PreEuropean.SG	Ancient human	place
+Australia_NSW_PreEuropean.SG	Ancient human	place
+Australia_Queensland_PreEuropean.SG	Ancient human	place
+Brazil_Sumidouro_10000BP.SG	Ancient human	place
+Cameroon_ShumLaka.DG	Ancient human	place
+Cameroon_ShumLaka.SG	Ancient human	place
+Canada_BigBar_5700BP.SG	Ancient human	place
+Canada_Lucier_4800BP.SG	Ancient human	place
+Chile_LosRieles_12000BP.SG	Ancient human	place
+Chile_PuntaSantaAna_7300BP.SG	Ancient human	place
+Chile_WesternArchipelago_Ayayema_5100BP.SG	Ancient human	place
+China_WLR_LN.SG	Ancient human	place
+China_YR_LN.SG	Ancient human	place
+China_YR_MN.SG	Ancient human	place
+Czechia_ZlatyKun_IUP.DG	Ancient human	place
+Denmark_Meso.SG	Ancient human	place
+Egypt_OK_Nuerat.SG	Ancient human	place
+Ethiopia_Mota_4500BP.DG	Ancient human	place
+Ethiopia_Mota_4500BP.SG	Ancient human	place
+France_Meso.DG	Ancient human	place
+France_Meso.SG	Ancient human	place
+Georgia_Kotias_CHG.SG	Ancient human	place
+Georgia_Kotias_UP_imputed.DG	Ancient human	place
+Georgia_Satsurblia_CHG.SG	Ancient human	place
+Germany_Ranis_IUP.DG	Ancient human	place
+Germany_Stuttgart_LBK.DG	Ancient human	place
+Greece_NeaNikomedeia_EN.SG	Ancient human	place
+Greenland_Saqqaq.SG	Ancient human	place
+India_GreatAndaman_100BP.SG	Ancient human	place
+Iran_N.SG	Ancient human	place
+Iran_ShahrISokhta_BA2.SG	Ancient human	place
+Iran_ShahTepe_EBA.SG	Ancient human	place
+Italy_WHG.SG	Ancient human	place
+Japan_Jomon.DG	Ancient human	place
+Japan_Jomon.SG	Ancient human	place
+Jordan_EBA.SG	Ancient human	place
+Kazakhstan_Botai_Eneolithic.SG	Ancient human	place
+Kazakhstan_EBA_Yamnaya.DG	Ancient human	place
+Kazakhstan_EBA_Yamnaya.SG	Ancient human	place
+Latvia_Meso.SG	Ancient human	place
+Luxembourg_Loschbour_Meso.DG	Ancient human	place
+Morocco_KTG_EN.SG	Ancient human	place
+Morocco_OUB_EpiP.DG	Ancient human	place
+Morocco_OUB_EpiP.SG	Ancient human	place
+Morocco_SKH_MN.SG	Ancient human	place
+Nepal_Chokhopani_2800BP.SG	Ancient human	place
+Norway_Meso.SG	Ancient human	place
+Peru_RioUncallane_1800BP.SG	Ancient human	place
+Romania_UP_Muierri.SG	Ancient human	place
+Russia_Afanasievo.SG	Ancient human	place
+Russia_Altai_N.DG	Ancient human	place
+Russia_Altai_N.SG	Ancient human	place
+Russia_Andronovo.SG	Ancient human	place
+Russia_ArgunRiver_Mesolithic.SG	Ancient human	place
+Russia_BolshoyOleniyOstrov_MBA.DG	Ancient human	place
+Russia_BolshoyOleniyOstrov_MBA.SG	Ancient human	place
+Russia_Cisbaikal_EN.SG	Ancient human	place
+Russia_Cisbaikal_LNBA.SG	Ancient human	place
+Russia_Cisbaikal_N.SG	Ancient human	place
+Russia_DevilsCave_N.SG	Ancient human	place
+Russia_Karelia_EHG.SG	Ancient human	place
+Russia_Kolyma_Mesolithic.SG	Ancient human	place
+Russia_KolymaRiver_LN.SG	Ancient human	place
+Russia_Kostenki14_UP.SG	Ancient human	place
+Russia_Krasnoyarsk_BA.SG	Ancient human	place
+Russia_MA1_UP_imputed.DG	Ancient human	place
+Russia_Peschanitsa_EHG.SG	Ancient human	place
+Russia_Sidelkino_HG.SG	Ancient human	place
+Russia_Sunghir_UP.SG	Ancient human	place
+Russia_Transbaikal_EN.SG	Ancient human	place
+Russia_Transbaikal_N.SG	Ancient human	place
+Russia_Tyumen_HG.DG	Ancient human	place
+Russia_Tyumen_HG.SG	Ancient human	place
+Russia_UstIshim_IUP.DG	Ancient human	place
+Russia_UstKyakhta_UP.SG	Ancient human	place
+Russia_Yana_UP.SG	Ancient human	place
+Serbia_IronGates_Meso.SG	Ancient human	place
+Serbia_LepenskiVir_EN.SG	Ancient human	place
+South_Africa_1400BP.SG	Ancient human	place
+South_Africa_2000BP.SG	Ancient human	place
+South_Africa_3800BP.SG	Ancient human	place
+South_Africa_5500BP.DG	Ancient human	place
+South_Africa_5500BP.SG	Ancient human	place
+South_Africa_7800BP.SG	Ancient human	place
+SouthKorea_ThreeKingdoms.SG	Ancient human	place
+Spain_Meso.SG	Ancient human	place
+Spain_Meso_Group2.SG	Ancient human	place
+Sweden_Meso.DG	Ancient human	place
+Sweden_Meso.SG	Ancient human	place
+Syria_TellQarassa_Umayyad.SG	Ancient human	place
+Taiwan_Liangdao_8000BP_contam.SG	Ancient human	place
+Turkey_Central_Catalhoyuk_N.SG	Ancient human	place
+Turkey_Central_Musular_PPN.SG	Ancient human	place
+Turkey_Marmara_Aktopraklik_LN.SG	Ancient human	place
+Turkey_Marmara_Barcin_N.SG	Ancient human	place
+Ukraine_Meso.SG	Ancient human	place
+Ukraine_N.SG	Ancient human	place
+USA_AK_Ancient_Athabaskan_1100BP.DG	Ancient human	place
+USA_AK_Ancient_Athabaskan_1100BP.SG	Ancient human	place
+USA_Ancient_Beringian.DG	Ancient human	place
+USA_Ancient_Beringian.SG	Ancient human	place
+USA_Anzick.SG	Ancient human	place
+USA_CA_SanNicolas_4800BP.SG	Ancient human	place
+USA_Nevada_SpiritCave_11000BP.SG	Ancient human	place
+Altai_Neanderthal.DG	Archaic human	together
+Chagyrskaya_Neanderthal.DG	Archaic human	together
+Denisova25.DG	Archaic human	together
+Denisova3.DG	Archaic human	together
+Vindija_Neanderthal.DG	Archaic human	together
+Chimp	Ape	together
+East_Gorilla	Ape	together

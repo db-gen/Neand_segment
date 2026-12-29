@@ -1,10 +1,10 @@
 # Neand_segment
 
-R scripts for looking at Neanderthal-like segments in a PLINK genotype dataset of present-day, ancient and archaic human genomes. One script, `run_all_steps.R`, runs all the steps in order.
+R scripts for looking at Neanderthal-like segments in a PLINK genotype dataset of present-day, ancient and archaic human genomes. One script, `run_all_steps.R`, runs all the steps in order. A separate script makes a PCA of a chromosome or region, for this or any other PLINK dataset.
 
 The genotype data and PLINK are **not** included in this repository.
 
-The earlier scripts (including PCA and missing data) are in the branch [`archive-2026-12-28`](https://github.com/db-gen/Neand_segment/tree/archive-2026-12-28).
+The earlier scripts (including the missing data report) are in the branch [`archive-2026-12-28`](https://github.com/db-gen/Neand_segment/tree/archive-2026-12-28).
 
 ## What you need
 
@@ -13,6 +13,7 @@ The earlier scripts (including PCA and missing data) are in the branch [`archive
 | R | 4.1.2 | with RStudio, or with pandoc installed (needed to save the charts) |
 | [PLINK 1.9](https://www.cog-genomics.org/plink/1.9/) | 1.90b6.24 | `plink.exe` |
 | [PLINK 2](https://www.cog-genomics.org/plink/2.0/) | 2.00a5 | `plink2.exe` |
+| Python 3 | 3.12 | only for the PCA web page; no extra packages |
 
 On the PLINK pages, download the Windows 64-bit version, unzip it, and put `plink.exe` and `plink2.exe` in the folder shown below. Both are needed. The pages offer newer versions than the ones tested here.
 
@@ -34,14 +35,16 @@ D:/AI/R_Studio/
 └── Neand_segment/          this repository
     ├── Neand_segment.Rproj
     ├── to.keep_4.txt       samples used to choose the variants (family ID, sample ID)
+    ├── Ref_8.txt           reference samples for script 5
     └── scripts/
+        └── PCA/
 ```
 
 ## How to run
 
 1. Open `Neand_segment.Rproj` in RStudio.
 2. Set the chromosome (`CHR`) at the top of `scripts/run_all_steps.R`.
-3. Set the region for the second report (`CHR`, `lower_snip`, `upper_snip`) in `scripts/8_Update_list_snips.R`.
+3. Set the region for the second report (`lower_snip`, `upper_snip`) in `scripts/8_Update_list_snips.R`. Its `CHR` must be the same as in step 2.
 4. Run:
 
    ```r
@@ -64,7 +67,7 @@ Results are in `D:/AI/R_Studio/Direct_Path_hp/html/PDF`: bar charts (`.html`), c
 | `2_Step1_Super_interconnectors.R` | Chooses the variants where the selected samples differ (now Altai.DG and Chimp) and keeps every 10th |
 | `3_tped_A_corrected.R` | Extracts the variants in `Direct_Path_hp/list_snips.txt` for all samples and sets the reference sample (Chimp) |
 | `4_Step2_Main_realignment.R` | Aligns the alleles of all samples to the reference |
-| `5_Comp_8_Major_Minor_same_order.R` | Compares every sample with 9 reference samples: charts, tables and the sample order |
+| `5_Comp_8_Major_Minor_same_order.R` | Compares every sample with the 9 reference samples in `Ref_8.txt`: charts, tables and the sample order |
 | `6_Step4A_MajorAl_dataframe_Keep_order_corrected.R` | Heatmap of the major alleles |
 | `7_Step4B_MinorAl_dataframe_Keep_order_corrected.R` | Heatmap of the minor alleles, in the same sample order |
 | `8_Update_list_snips.R` | Writes every variant of one region to `Direct_Path_hp/list_snips.txt` |
@@ -73,13 +76,46 @@ The scripts pass their results on in the R session, so run them in order and in 
 
 To choose other samples, edit `to.keep_4.txt` (lines starting with `#` are skipped), then choose which ones are added or subtracted in `prime_count` in script 2 by commenting lines in or out. Script 1 prints the number of each sample.
 
+To choose other reference samples, change the names in the second column of `Ref_8.txt` and keep the labels `Ref_0` to `Ref_8`. `Ref_0` must stay the chimp, because script 3 aligns to it.
+
+`run_all_steps.R` clears the R session first (`rm(list = ls())`), so save anything you need.
+
+## PCA of a chromosome or region
+
+These scripts are separate from the steps above. They don't thin linked variants.
+
+| File in `scripts/PCA` | What it does |
+|---|---|
+| `pca_any_dataset_no_LD.R` | PCA for any PLINK dataset |
+| `pca_any_chromosome_no_LD.R` | The earlier version, only for RanisFinal_v01 |
+| `groups_RanisFinal_v01.txt` | Group and role of each population in RanisFinal_v01 |
+| `build_pca_page*.py` | Build the web page; the R scripts run them |
+
+In RStudio, change the settings at the top of `pca_any_dataset_no_LD.R` and source it:
+
+```r
+source("D:/AI/R_Studio/Neand_segment/scripts/PCA/pca_any_dataset_no_LD.R")
+```
+
+Results go to `D:/AI/R_Studio/<dataset>_chr<...>_PCA_no_LD`: plots, tables and `index.html`.
+
+For another dataset, set `geno_file`, and either `groups_file <- ""` or your own groups file. The groups file is tab-separated with the columns `name` (population or sample ID), `group` and `role`:
+
+- `axes`: shapes the axes, such as present-day genomes
+- `place`: only placed on those axes, such as ancient genomes
+- `together`: only shown in the plot of all samples, such as apes
+
+Each run saves `groups_used.txt` in the results folder, which you can copy and edit.
+
 ## On another computer
 
 Change these paths if your folders are different:
 
 - `run_all_steps.R`: `setwd`, `geno_file`, `keep_file`, `Direct_Path_hp`, `plink_exe`, and the path in each `source()` line
 - `3_tped_A_corrected.R`: `plink2_exe`
-- `8_Update_list_snips.R`: `geno_file`, `plink2_exe`. `list_file` must stay in the `Direct_Path_hp` folder
+- `5_Comp_8_Major_Minor_same_order.R`: `ref_file`
+- `PCA/pca_any_dataset_no_LD.R`: `geno_file`, `groups_file`, `work_dir`, `page_script`. `PCA/pca_any_chromosome_no_LD.R`: `geno_file`, `work_dir`, `site`
+- `8_Update_list_snips.R`: `plink2_exe`. `list_file` must stay in the `Direct_Path_hp` folder
 
 ## Good to know
 

@@ -21,18 +21,21 @@ for (needed in c("tped4_A", "tfam4_A", "CHR", "Path_hp")) {
 }
 if (!dir.exists(Path_hp)) stop("Output folder not found: ", Path_hp)
 
-########################### reference samples: change the names here
-ref_names = c(
-  Ref_0 = "Chimp",              # ancestral allele
-  Ref_1 = "Vindija33.19.DG",    # Neanderthal, Croatia      -> group Ref1
-  Ref_2 = "Ust_Ishim.DG",       # Siberia                   -> group Ref2
-  Ref_3 = "flo023.SG",          # South Africa, 1400 BP     -> group African
-  Ref_4 = "Mota.SG",            # Ethiopia, 4500 BP         -> group Comp_4 (was called "Asian")
-  Ref_5 = "baa001.SG",          # South Africa, 2000 BP     -> group Comp_5
-  Ref_6 = "I4438.SG",           # Latvia, Mesolithic        -> group Comp_6
-  Ref_7 = "HGDP00474",          # Mbuti                     -> group Comp_7
-  Ref_8 = "HG03100"             # Esan                      -> group Comp_8
-)
+########################### reference samples: change the names in Ref_8.txt, not here
+# Two columns, label and sample name, such as:  Ref_1  Vindija33.19.DG      (lines starting with # are skipped)
+#   Ref_0 = ancestral allele (the chimp)
+#   Ref_1 -> group Ref1       Ref_2 -> group Ref2       Ref_3 -> group African    Ref_4 -> group Comp_4
+#   Ref_5 -> group Comp_5     Ref_6 -> group Comp_6     Ref_7 -> group Comp_7     Ref_8 -> group Comp_8
+ref_file = "D:/AI/R_Studio/Neand_segment/Ref_8.txt"
+if (!file.exists(ref_file)) stop("Reference file not found: ", ref_file)
+ref_table = read.table(ref_file, header = FALSE, colClasses = "character", quote = "", fileEncoding = "UTF-8-BOM")
+
+ref_labels = paste0("Ref_", 0:8)
+if (ncol(ref_table) != 2 || !identical(sort(ref_table$V1), ref_labels)) {
+  stop(ref_file, " must have two columns, and each label from Ref_0 to Ref_8 exactly once.")
+}
+ref_names = setNames(ref_table$V2, ref_table$V1)[ref_labels]
+print(ref_names)
 
 ref_rows = match(ref_names, tfam4_A$V2)
 if (anyNA(ref_rows)) {
