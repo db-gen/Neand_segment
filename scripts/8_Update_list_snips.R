@@ -20,12 +20,12 @@
 
 
 CHR        =11
-lower_snip = 45000000 
+lower_snip = 48000000 
 upper_snip = 57000000
 
 
 list_file  = "Direct_Path_hp/list_snips.txt"
-# geno_file  = "D:/Documents/TEMP1/temp/CentralData/Central_8Msnp/RanisFinal/RanisFinal_v01"      # only read
+# geno_file  = "D:/Documents/TEMP1/temp/CentralData/Central_8Msnp/RanisFinal/RanisFinal_v02"      # only read
 plink2_exe = "D:/AI/R_Studio/plink2.exe"
 
 # Values given on the command line replace the inputs above

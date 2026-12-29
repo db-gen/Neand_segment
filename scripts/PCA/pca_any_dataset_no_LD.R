@@ -17,8 +17,8 @@
 # Each run saves groups_used.txt in the results folder: copy and edit it to make your own groups file.
 
 # ---- Settings -----------------------------------------------------------
-geno_file   <- "D:/Documents/TEMP1/temp/CentralData/Central_8Msnp/RanisFinal/RanisFinal_v01"   # without .bed/.bim/.fam
-groups_file <- "D:/AI/R_Studio/Neand_segment/scripts/PCA/groups_RanisFinal_v01.txt"                          # "" = no groups file
+geno_file   <- "D:/Documents/TEMP1/temp/CentralData/Central_8Msnp/RanisFinal/RanisFinal_v02"   # without .bed/.bim/.fam
+groups_file <- "D:/AI/R_Studio/Neand_segment/scripts/PCA/groups_RanisFinal_v02.txt"                          # "" = no groups file
 CHR     <- 11                       # chromosome number
 FROM_MB <- 48                       # NA = start of the chromosome
 TO_MB   <- 57                       # NA = end of the chromosome
@@ -31,6 +31,12 @@ page_script <- file.path(work_dir, "Neand_segment", "scripts", "PCA", "build_pca
 min_maf <- 0.01; max_geno <- 0.05   # variant filters
 max_sample_missing <- 0.5           # samples with more missing data than this are left out
 plink_memory <- 3000                # MB
+
+# To start a groups file for a NEW dataset, run these lines once (without the #), then edit the group and role columns:
+# every population gets the role "axes", so change ancient samples to "place", and archaic humans and apes to "together".
+# fam = read.table(paste0(geno_file, ".fam"), colClasses = "character", quote = "", comment.char = "")
+# G = data.frame(name = unique(fam$V1), group = unique(fam$V1), role = "axes")
+# write.table(G, "D:/AI/R_Studio/Neand_segment/scripts/PCA/groups_my_dataset.txt", sep = "\t", quote = FALSE, row.names = FALSE)
 
 # ---- Command line -------------------------------------------------------
 args <- commandArgs(trailingOnly = TRUE)

@@ -35,7 +35,8 @@ if yes("ld_removed"): N.append("Known areas of long-range linkage on this chromo
 pruned = I.get("ld_pruned", "TRUE") == "TRUE"          # older runs have no such entry
 if not pruned: N.append("<b>Variants were not thinned for linkage.</b> Neighbouring variants carry much of the same information, so stretches with long inherited blocks count more heavily in the axes.")
 if pruned and int(I["nA"]) < 5000: N.append(f"Only {num('nA')} largely independent variants remained, so individual positions are noisy.")
-pos = [int(l.split()[3]) for l in open(next(O.glob("RanisFinal_v01_chr*.bim")))]
+bim = next(O.glob("*_chr*.bim")); dataset = bim.name.rsplit("_chr", 1)[0]
+pos = [int(l.split()[3]) for l in open(bim)]
 for x, y in zip(pos, pos[1:]):
     if y - x > 1e6: N.append(f"<b>There are no variants from {x/1e6:.2f} to {y/1e6:.2f} Mb</b> in the dataset, so that stretch adds nothing to the result.")
 rs = [float(c["heldout_r"]) for c in C]; sc = [100 * float(c["heldout_scale"]) for c in C]; tw = [float(c["twin_max_pct"]) for c in C]
@@ -46,7 +47,7 @@ N.append(f"Variants were kept at allele frequency 1% or more and at most 5% miss
 N.append("Regions were assigned by hand from population names. DNA-damage sites were not filtered, which can shift ancient samples slightly.")
 if I["dropped"] not in ("", "NA"): N.append("Left out because more than half of their genotypes are missing here: " + escape(I["dropped"]) + ".")
 li = lambda x: "".join(f"<li>{t.replace(' & ', ' &amp; ')}</li>" for t in x)
-T = r'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RanisFinal_v01 PCA: @TITLE@</title><style>
+T = r'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>@DATASET@ PCA: @TITLE@</title><style>
 :root{color-scheme:light;--surf:#fff;--page:#f9f9f9;--ink:#191919;--ink2:#666;--grid:#e7e7e7;--axis:#c2c2c2;--line:rgba(11,11,11,.1);--c0:#257de0;--c1:#f47230;--c2:#6a4ce2;--c3:#d28e05;--c4:#00a888;--c5:#e24d8b;--c6:#ec4647;--c7:#008a17}
 @media(prefers-color-scheme:dark){:root{color-scheme:dark;--surf:#191919;--page:#0b0b0b;--ink:#efefef;--ink2:#9c9c9c;--grid:#303030;--axis:#474747;--line:rgba(255,255,255,.1);--c0:#338ced;--c1:#e76624;--c2:#9887ef;--c6:#eb6263;--c7:#0aac23}}
 *{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}main{max-width:1040px;margin:auto;padding:40px 20px 80px}h1{font-size:30px;line-height:1.2;margin:0 0 8px}h2{font-size:21px;margin:44px 0 4px}p,li{max-width:74ch}p{margin:8px 0}.sub{color:var(--ink2)}
@@ -54,7 +55,7 @@ T = r'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="v
 #bar{position:sticky;top:0;background:var(--page);padding:10px 0;z-index:3;display:flex;flex-wrap:wrap;gap:6px;border-bottom:1px solid var(--grid)}#bar button{font:inherit;font-size:13px;display:flex;align-items:center;gap:6px;background:var(--surf);color:var(--ink);border:1px solid var(--axis);border-radius:16px;padding:3px 11px;cursor:pointer}#bar button[aria-pressed=false]{opacity:.45;text-decoration:line-through}#bar button svg{width:12px;min-width:12px;height:12px}#bar input{font:inherit;font-size:14px;padding:4px 10px;border:1px solid var(--axis);border-radius:7px;background:var(--surf);color:var(--ink);width:220px}
 #tip{position:fixed;pointer-events:none;display:none;background:var(--surf);border:1px solid var(--axis);border-radius:7px;padding:7px 10px;font-size:13px;z-index:9;box-shadow:0 3px 12px rgba(0,0,0,.15)}#tip span{display:block;color:var(--ink2)}a{color:#257de0}
 table{border-collapse:collapse;font-size:14px;width:100%;font-variant-numeric:tabular-nums}td,th{text-align:left;padding:5px 9px;border-bottom:1px solid var(--grid);white-space:nowrap}.scroll{max-height:460px;overflow:auto}summary{cursor:pointer;color:var(--ink2)}</style></head><body><main>
-<h1>RanisFinal_v01 PCA: @TITLE@</h1><p class="sub">@NS@ samples, @N1@ variants extracted. Hover over a point to see the sample.</p>
+<h1>@DATASET@ PCA: @TITLE@</h1><p class="sub">@NS@ samples, @N1@ variants extracted. Hover over a point to see the sample.</p>
 <ul>@FIND@</ul>
 <div id="bar"><input id="q" type="search" placeholder="Highlight a sample" aria-label="Highlight a sample or population"></div>
 <h2>PC1 and PC2</h2><p class="sub">Axes set by @REF@ present-day genomes. Ancient genomes and the six Onge.SG samples are placed onto them.</p><div class="card" id="p0"></div>
@@ -80,7 +81,7 @@ const ring=el(s,"circle",{r:9,fill:"none",stroke:"var(--ink)","stroke-width":2,v
 S.forEach((s,i)=>{const b=document.createElement("button");b.setAttribute("aria-pressed","true");mark(el(b,"svg",{viewBox:"0 0 12 12"}),6,6,i,4.5);b.append(s[0]);b.onclick=()=>{off.has(s[0])?off.delete(s[0]):off.add(s[0]);b.setAttribute("aria-pressed",!off.has(s[0]));draw()};$("bar").insertBefore(b,$("q"))});$("q").oninput=draw;draw();
 const t=document.createElement("table"),h=t.createTHead().insertRow();["Sample","Population","Region","PC1","PC2","PC3","PC4"].forEach(x=>{const c=document.createElement("th");c.textContent=x;h.append(c)});const tb=t.createTBody();D.rows.forEach(r=>{const w=tb.insertRow();r.slice(0,7).forEach(c=>w.insertCell().textContent=c)});$("tb").append(t);
 </script></body></html>'''
-for k, v in {"TITLE": I["title"], "NS": I["samples"], "N1": num("extracted"), "REF": I["ref"], "FIND": li(F), "NOTES": li(N),
+for k, v in {"DATASET": dataset, "TITLE": I["title"], "NS": I["samples"], "N1": num("extracted"), "REF": I["ref"], "FIND": li(F), "NOTES": li(N),
              "LID": I["label"], "LNAME": I["label_name"], "DATA": json.dumps(D).replace("<", "\\u003c")}.items():
     T = T.replace(f"@{k}@", v)
 (O / "index.html").write_text(T, encoding="utf-8")

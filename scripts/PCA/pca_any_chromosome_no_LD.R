@@ -5,7 +5,7 @@
 # From a terminal:   Rscript pca_any_chromosome_no_LD.R 11 48 58     chromosome 11, 48-58 Mb
 #                    Rscript pca_any_chromosome_no_LD.R 22           all of chromosome 22
 # In RStudio:        set CHR, FROM_MB and TO_MB below, then Source.
-# The dataset folder is only read. Results go to <work_dir>/RanisFinal_v01_chr<...>_noLDprune_PCA
+# The dataset folder is only read. Results go to <work_dir>/<dataset>_chr<...>_noLDprune_PCA
 
 CHR     <- 11        # 1-22
 FROM_MB <- 48        # NA = start of the chromosome
@@ -13,7 +13,7 @@ TO_MB   <- 57        # NA = end of the chromosome
 
 # ---- Settings -----------------------------------------------------------
 work_dir  <- "D:/AI/R_Studio"
-geno_file <- "D:/Documents/TEMP1/temp/CentralData/Central_8Msnp/RanisFinal/RanisFinal_v01"
+geno_file <- "D:/Documents/TEMP1/temp/CentralData/Central_8Msnp/RanisFinal/RanisFinal_v02"
 label_id  <- c(Ranis = "RNI013.DG")              # sample named on the plots
 min_maf <- 0.01; max_geno <- 0.05                # variant filters
 max_sample_missing <- 0.5                        # samples with less data than this are left out
@@ -30,7 +30,7 @@ region <- !is.na(FROM_MB)
 int <- function(x) format(x, scientific = FALSE, trim = TRUE)     # never write 4.8e+07
 tag   <- paste0("chr", CHR, if (region) paste0("_", FROM_MB, "-", TO_MB, "Mb"))
 title <- paste0("Chromosome ", CHR, if (region) paste0(", ", FROM_MB, "-", TO_MB, " Mb"), ", no LD pruning")
-out_dir <- file.path(Sys.getenv("PCA_OUT", work_dir), paste0("RanisFinal_v01_", tag, "_noLDprune_PCA"))
+out_dir <- file.path(Sys.getenv("PCA_OUT", work_dir), paste0(basename(geno_file), "_", tag, "_noLDprune_PCA"))
 dir.create(out_dir, showWarnings = FALSE, recursive = TRUE)
 f <- function(x) file.path(out_dir, x)
 
@@ -75,7 +75,7 @@ count <- function(x) length(readLines(f(x)))
 write_ids <- function(d, x) write.table(d[, 1:2], f(x), quote = FALSE, row.names = FALSE, col.names = FALSE)
 
 # ---- 1. Extract ---------------------------------------------------------
-ext <- f(paste0("RanisFinal_v01_", tag))
+ext <- f(paste0(basename(geno_file), "_", tag))
 plink("plink.exe", "--bfile", shQuote(geno_file), "--chr", CHR,
       if (region) c("--from-bp", int(FROM_MB * 1e6), "--to-bp", int(TO_MB * 1e6)),
       "--allow-no-sex --make-bed --out", ext)

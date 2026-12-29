@@ -1,45 +1,20 @@
 name	group	role
-Aari.DG	Sub-Saharan Africa	axes
-Agaw.DG	Sub-Saharan Africa	axes
-Amhara.DG	Sub-Saharan Africa	axes
-Baka.DG	Sub-Saharan Africa	axes
-Bakola.DG	Sub-Saharan Africa	axes
 BantuHerero.DG	Sub-Saharan Africa	axes
 BantuKenya.DG	Sub-Saharan Africa	axes
 BantuTswana.DG	Sub-Saharan Africa	axes
-Bedzan.DG	Sub-Saharan Africa	axes
 Biaka.DG	Sub-Saharan Africa	axes
-Bulala.DG	Sub-Saharan Africa	axes
 Dinka.DG	Sub-Saharan Africa	axes
-Elmolo.DG	Sub-Saharan Africa	axes
 Esan.DG	Sub-Saharan Africa	axes
-Fulani.DG	Sub-Saharan Africa	axes
 Gambian.DG	Sub-Saharan Africa	axes
-Hadza.DG	Sub-Saharan Africa	axes
-Igbo.DG	Sub-Saharan Africa	axes
-Iraqw.DG	Sub-Saharan Africa	axes
 Ju_hoan_North.DG	Sub-Saharan Africa	axes
-Kaba.DG	Sub-Saharan Africa	axes
 Khomani_San.DG	Sub-Saharan Africa	axes
-Kikuyu.DG	Sub-Saharan Africa	axes
-Kongo.DG	Sub-Saharan Africa	axes
-Laka.DG	Sub-Saharan Africa	axes
-Lemande.DG	Sub-Saharan Africa	axes
 Luhya.DG	Sub-Saharan Africa	axes
 Luo.DG	Sub-Saharan Africa	axes
-Mada.DG	Sub-Saharan Africa	axes
 Mandenka.DG	Sub-Saharan Africa	axes
 Masai.DG	Sub-Saharan Africa	axes
 Mbuti.DG	Sub-Saharan Africa	axes
 Mende.DG	Sub-Saharan Africa	axes
-Mursi.DG	Sub-Saharan Africa	axes
-Ngumba.DG	Sub-Saharan Africa	axes
-Ogiek.DG	Sub-Saharan Africa	axes
-Rendille.DG	Sub-Saharan Africa	axes
-Sandawe.DG	Sub-Saharan Africa	axes
-Sengwer.DG	Sub-Saharan Africa	axes
 Somali.DG	Sub-Saharan Africa	axes
-Tikar_South.DG	Sub-Saharan Africa	axes
 Yoruba.DG	Sub-Saharan Africa	axes
 Abkhasian.DG	West Asia & N. Africa	axes
 Adygei.DG	West Asia & N. Africa	axes
@@ -89,16 +64,12 @@ Hazara.DG	Central & South Asia	axes
 Irula.DG	Central & South Asia	axes
 Kalash.DG	Central & South Asia	axes
 Kapu.DG	Central & South Asia	axes
-Kashmiri_Pandit.DG	Central & South Asia	axes
-Kharia.DG	Central & South Asia	axes
 Khonda_Dora.DG	Central & South Asia	axes
-Kurumba.DG	Central & South Asia	axes
 Kusunda.DG	Central & South Asia	axes
 Kyrgyz.DG	Central & South Asia	axes
 Madiga.DG	Central & South Asia	axes
 Makrani.DG	Central & South Asia	axes
 Mala.DG	Central & South Asia	axes
-Onge.DG	Central & South Asia	axes
 Pathan.DG	Central & South Asia	axes
 Punjabi.DG	Central & South Asia	axes
 Relli.DG	Central & South Asia	axes
@@ -126,9 +97,7 @@ Mongol.DG	East & SE Asia	axes
 Naxi.DG	East & SE Asia	axes
 Oroqen.DG	East & SE Asia	axes
 She.DG	East & SE Asia	axes
-Sherpa.DG	East & SE Asia	axes
 Thai.DG	East & SE Asia	axes
-Tibetan.DG	East & SE Asia	axes
 Tu.DG	East & SE Asia	axes
 Tujia.DG	East & SE Asia	axes
 Xibo.DG	East & SE Asia	axes
@@ -146,13 +115,10 @@ Tubalar.DG	Siberia & Arctic	axes
 Ulchi.DG	Siberia & Arctic	axes
 Yakut.DG	Siberia & Arctic	axes
 Chane.DG	Americas	axes
-Chipewyan.DG	Americas	axes
-Cree.DG	Americas	axes
 Karitiana.DG	Americas	axes
 Mayan.DG	Americas	axes
 Mixe.DG	Americas	axes
 Mixtec.DG	Americas	axes
-Nahua.DG	Americas	axes
 Piapoco.DG	Americas	axes
 Pima.DG	Americas	axes
 Quechua.DG	Americas	axes

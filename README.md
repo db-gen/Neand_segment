@@ -23,7 +23,7 @@ R packages:
 install.packages(c("tidyverse", "plotly", "htmlwidgets", "data.table"))
 ```
 
-The dataset is a set of PLINK files (`RanisFinal_v01.bed`, `.bim`, `.fam`), build 37 / hg19. Variants are named `chromosome_position`, such as `11_110078888`. The scripts only read it.
+The dataset is a set of PLINK files (`RanisFinal_v02.bed`, `.bim`, `.fam`), build 37 / hg19. Variants are named `chromosome_position`, such as `11_110078888`. The scripts only read it.
 
 ## Folder layout
 
@@ -88,8 +88,8 @@ These scripts are separate from the steps above. They don't thin linked variants
 | File in `scripts/PCA` | What it does |
 |---|---|
 | `pca_any_dataset_no_LD.R` | PCA for any PLINK dataset |
-| `pca_any_chromosome_no_LD.R` | The earlier version, only for RanisFinal_v01 |
-| `groups_RanisFinal_v01.txt` | Group and role of each population in RanisFinal_v01 |
+| `pca_any_chromosome_no_LD.R` | The earlier version, only for RanisFinal_v02 (its present-day and ancient samples are set in the script) |
+| `groups_RanisFinal_v02.txt` | Group and role of each population in RanisFinal_v02 |
 | `build_pca_page*.py` | Build the web page; the R scripts run them |
 
 In RStudio, change the settings at the top of `pca_any_dataset_no_LD.R` and source it:
@@ -124,7 +124,7 @@ source("D:/AI/R_Studio/Neand_segment/scripts/segments/1_segments_chr11_centromer
 source("D:/AI/R_Studio/Neand_segment/scripts/segments/2_segments_all_autosomes.R")
 ```
 
-Results go to `D:/AI/R_Studio/<dataset>_chr11_segments` and `D:/AI/R_Studio/<dataset>_autosome_segments`. The scripts use the groups file in `scripts/PCA`. Script 1 has sample and population names from RanisFinal_v01 near the top; change them for another dataset. Don't run other large analyses at the same time, because PLINK can run out of memory.
+Results go to `D:/AI/R_Studio/<dataset>_chr11_segments` and `D:/AI/R_Studio/<dataset>_autosome_segments`. The scripts use the groups file in `scripts/PCA`. Script 1 has sample and population names from RanisFinal_v02 near the top; change them for another dataset. Don't run other large analyses at the same time, because PLINK can run out of memory.
 
 ## On another computer
 
