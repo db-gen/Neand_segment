@@ -1,134 +1,88 @@
 # Neand_segment
 
-R and Python scripts for looking at Neanderthal-like segments, population structure (PCA) and missing data in a PLINK genotype dataset of present-day, ancient and archaic human genomes.
+R scripts for looking at Neanderthal-like segments in a PLINK genotype dataset of present-day, ancient and archaic human genomes. One script, `run_all_steps.R`, runs all the steps in order.
 
 The genotype data and PLINK are **not** included in this repository.
+
+The earlier scripts (including PCA and missing data) are in the branch [`archive-2026-12-28`](https://github.com/db-gen/Neand_segment/tree/archive-2026-12-28).
 
 ## What you need
 
 | Software | Tested with | Notes |
 |---|---|---|
-| R | 4.1.2 | RStudio is optional |
+| R | 4.1.2 | with RStudio, or with pandoc installed (needed to save the charts) |
 | [PLINK 1.9](https://www.cog-genomics.org/plink/1.9/) | 1.90b6.24 | `plink.exe` |
 | [PLINK 2](https://www.cog-genomics.org/plink/2.0/) | 2.00a5 | `plink2.exe` |
-| Python 3 | 3.12 | only for the PCA web page; no extra packages |
 
 On the PLINK pages, download the Windows 64-bit version, unzip it, and put `plink.exe` and `plink2.exe` in the folder shown below. Both are needed. The pages offer newer versions than the ones tested here.
 
 R packages:
 
 ```r
-install.packages(c("tidyverse", "circlize", "vegan", "dendextend", "phylogram",
-                   "ape", "pheatmap", "plotly", "htmlwidgets", "remotes"))
-remotes::install_github("uqrmaie1/admixtools")
+install.packages(c("tidyverse", "plotly", "htmlwidgets"))
 ```
 
 The dataset is a set of PLINK files (`RanisFinal_v01.bed`, `.bim`, `.fam`), build 37 / hg19. Variants are named `chromosome_position`, such as `11_110078888`. The scripts only read it.
 
 ## Folder layout
 
-The scripts expect this layout. Results are written next to the repository, not inside it.
-
 ```
 D:/AI/R_Studio/
 ├── plink.exe
 ├── plink2.exe
-├── list_snips.txt          made by update_list_snips.R
+├── Direct_Path_hp/         results, made by the scripts
 └── Neand_segment/          this repository
     ├── Neand_segment.Rproj
-    ├── to.keep_4.txt       samples for the interconnectors scripts (family ID, sample ID)
+    ├── to.keep_4.txt       samples used to choose the variants (family ID, sample ID)
     └── scripts/
 ```
 
-**On another computer**, change these paths where they appear at the top of each script (in `step_1_tped_A_corrected.R`, `plink2_exe` is further down):
+## How to run
 
-- `geno_file`: the dataset, without `.bed` / `.bim` / `.fam`
-- `work_dir`, `scripts_dir`, `out_dir`, `Direct_Path_hp`
-- `plink_exe`, `plink2_exe`, `list_file`, `snp_file`, `keep_file`
+1. Open `Neand_segment.Rproj` in RStudio.
+2. Set the chromosome (`CHR`) at the top of `scripts/run_all_steps.R`.
+3. Set the region for the second report (`CHR`, `lower_snip`, `upper_snip`) in `scripts/8_Update_list_snips.R`.
+4. Run:
 
-To start, open `Neand_segment.Rproj` in RStudio. Use a new R session for each workflow below, because some scripts share variable names.
+   ```r
+   source("D:/AI/R_Studio/Neand_segment/scripts/run_all_steps.R")
+   ```
 
-## 1. Spectral analysis of a region
+It makes two reports, one after the other:
 
-Compares every sample with the chimp and with reference genomes, one region at a time. Run all steps in the **same R session**.
+- **Whole chromosome:** scripts 1 to 7, with every 10th variant that separates the chosen samples.
+- **One region:** script 8 lists every variant in the region, then scripts 3 to 7 run again with that list.
 
-**Step A. Choose the region.** Set `CHR`, `lower_snip` and `upper_snip` in `update_list_snips.R`, then:
+Results are in `D:/AI/R_Studio/Direct_Path_hp/html/PDF`: bar charts (`.html`), counts (`.csv`) and heatmaps (`.pdf`). File names contain the chromosome and the positions. Running again with the same variants replaces the files.
 
-```r
-source("D:/AI/R_Studio/Neand_segment/scripts/Spectral_analysis/update_list_snips.R")
-```
+## The scripts
 
-This writes the variant names to `list_snips.txt` and keeps the old list as `list_snips_previous.txt`.
+| Script | What it does |
+|---|---|
+| `run_all_steps.R` | Sets the inputs and runs the scripts below |
+| `1_Load_CHR_data_interconnectors.R` | Loads one chromosome, for the samples in `to.keep_4.txt` and for all samples |
+| `2_Step1_Super_interconnectors.R` | Chooses the variants where the selected samples differ (now Altai.DG and Chimp) and keeps every 10th |
+| `3_tped_A_corrected.R` | Extracts the variants in `Direct_Path_hp/list_snips.txt` for all samples and sets the reference sample (Chimp) |
+| `4_Step2_Main_realignment.R` | Aligns the alleles of all samples to the reference |
+| `5_Comp_8_Major_Minor_same_order.R` | Compares every sample with 9 reference samples: charts, tables and the sample order |
+| `6_Step4A_MajorAl_dataframe_Keep_order_corrected.R` | Heatmap of the major alleles |
+| `7_Step4B_MinorAl_dataframe_Keep_order_corrected.R` | Heatmap of the minor alleles, in the same sample order |
+| `8_Update_list_snips.R` | Writes every variant of one region to `Direct_Path_hp/list_snips.txt` |
 
-**Step B. Extract, align to the chimp, draw the first heatmap.** Set the same `CHR` in `run_steps_1_2_4A.R`, then:
+The scripts pass their results on in the R session, so run them in order and in the **same session**.
 
-```r
-source("D:/AI/R_Studio/Neand_segment/scripts/Spectral_analysis/run_steps_1_2_4A.R")
-```
+To choose other samples, edit `to.keep_4.txt` (lines starting with `#` are skipped), then choose which ones are added or subtracted in `prime_count` in script 2 by commenting lines in or out. Script 1 prints the number of each sample.
 
-**Step C. Compare with the 9 reference samples.** This also saves the sample order used by the next step:
+## On another computer
 
-```r
-source("D:/AI/R_Studio/Neand_segment/scripts/Spectral_analysis/All_8_steps_3_major_3_minor_same_order.R")
-```
+Change these paths if your folders are different:
 
-**Step D. Draw both heatmaps in that sample order:**
+- `run_all_steps.R`: `setwd`, `geno_file`, `keep_file`, `Direct_Path_hp`, `plink_exe`, and the path in each `source()` line
+- `3_tped_A_corrected.R`: `plink2_exe`
+- `8_Update_list_snips.R`: `geno_file`, `plink2_exe`. `list_file` must stay in the `Direct_Path_hp` folder
 
-```r
-source("D:/AI/R_Studio/Neand_segment/scripts/Spectral_analysis/Step4A_MajorAl_dataframe_Keep_order_corrected.R")
-source("D:/AI/R_Studio/Neand_segment/scripts/Spectral_analysis/Step4B_MinorAl_dataframe_Keep_order_corrected.R")
-```
-
-Results are in `D:/AI/R_Studio/steps_1_2_4A_chr<CHR>/html/PDF`: bar charts (`.html`), counts (`.csv`) and heatmaps (`.pdf`).
-
-Good to know:
+## Good to know
 
 - "Major" is each sample's second allele and "minor" its first. When a sample carries both alleles, "major" shows the more common one. They are not inherited chromosome copies.
 - Variants with no chimp data are not aligned.
-- Before a new region in the same session, run `rm(sum_of_the_row_t4_saved)`, or step B reuses the previous sample order.
-- Large regions make very large PDFs with small labels.
-
-## 2. Interconnectors
-
-Finds the variants on one chromosome that separate chosen samples. Run both in the **same R session**.
-
-1. Set `CHR` and `keep_file` in `interconnectors_corrected.R`, then run it. It prints the number of each sample:
-
-   ```r
-   source("D:/AI/R_Studio/Neand_segment/scripts/interconnectors/interconnectors_corrected.R")
-   ```
-
-2. In `Step1_Super_interconnectors.R`, choose which samples are added or subtracted in `prime_count` by commenting lines in or out, then run it:
-
-   ```r
-   source("D:/AI/R_Studio/Neand_segment/scripts/interconnectors/Step1_Super_interconnectors.R")
-   ```
-
-The names go to `D:/AI/R_Studio/Direct_Path_hp/list_snips.txt`, replacing the previous list. To use them in workflow 1, skip step A and set `snp_file` in `run_steps_1_2_4A.R` to that file.
-
-## 3. PCA of a chromosome or region
-
-In a terminal: chromosome, then optional start and end in Mb.
-
-```
-Rscript D:/AI/R_Studio/Neand_segment/scripts/pca_any_chromosome.R 11 48 56
-Rscript D:/AI/R_Studio/Neand_segment/scripts/pca_any_chromosome.R 22
-```
-
-In RStudio, set `CHR`, `FROM_MB` and `TO_MB` at the top of the script and source it. `pca_any_chromosome_no_LD.R` works the same way, without thinning linked variants.
-
-Results go to `D:/AI/R_Studio/RanisFinal_v01_chr<...>_PCA`: plots, tables and `index.html`.
-
-The earlier chromosome 1 version runs in two steps: `pca_chr1_RanisFinal_v01.R`, then `plot_pca_chr1_RanisFinal_v01.R`.
-
-## 4. Missing data report
-
-```
-Rscript D:/AI/R_Studio/Neand_segment/scripts/missingness_RanisFinal_v01.R
-```
-
-This makes tables (`.csv`) of missing data by sample, group, chromosome and region. Results go to `D:/AI/R_Studio/RanisFinal_v01_missingness`.
-
-## Older versions
-
-`scripts/Spectral_analysis/old/`, `interconnectors.R` and `All_8_steps_3_major_3_minor_corrected.R` are kept for reference. Use the scripts named above instead.
+- Many variants make very large PDFs with small labels.

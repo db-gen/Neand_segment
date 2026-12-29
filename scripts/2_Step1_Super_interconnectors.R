@@ -1,17 +1,17 @@
-library(tidyverse)
-library(circlize)
-library(vegan) # for reorder.hclust
-library(dendextend) # for color_branches
-library(admixtools)
-
-library(phylogram)
-library(ape)
-
-library(dendextend)
-library(pheatmap)
-
-library(tidyverse)
-library(plotly)
+ library(tidyverse)
+# library(circlize)
+# library(vegan) # for reorder.hclust
+# library(dendextend) # for color_branches
+# library(admixtools)
+# 
+# library(phylogram)
+# library(ape)
+# 
+# library(dendextend)
+# library(pheatmap)
+# 
+# library(tidyverse)
+# library(plotly)
 
 
 

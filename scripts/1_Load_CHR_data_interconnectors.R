@@ -1,13 +1,13 @@
 # Prepares one chromosome: genotypes of the samples in keep_file, plus a copy of the chromosome for all samples.
-# Change the inputs below, then:  source("D:/AI/R_Studio/Neand_segment/scripts/interconnectors/interconnectors_corrected.R")
+# The inputs are set in run_all_steps.R, which runs this script.
 
 ########## inputs
-geno_file      = "D:/Documents/TEMP1/temp/CentralData/Central_8Msnp/RanisFinal/RanisFinal_v01"   # full dataset, only read
-CHR            = 11
-keep_file      = "D:/AI/R_Studio/Neand_segment/to.keep_4.txt"   # samples to extract; lines starting with # are skipped
-Direct_Path_hp = "D:/AI/R_Studio/Direct_Path_hp"           # results folder
-plink_exe      = "D:/AI/R_Studio/plink.exe"
-plink_memory   = 4000                                      # MB
+# geno_file      = "D:/Documents/TEMP1/temp/CentralData/Central_8Msnp/RanisFinal/RanisFinal_v01"   # full dataset, only read
+# CHR            = 11
+# keep_file      = "D:/AI/R_Studio/Neand_segment/to.keep_4.txt"            # samples to extract; lines starting with # are skipped
+# Direct_Path_hp = "D:/AI/R_Studio/Direct_Path_hp"           # results folder
+# plink_exe      = "D:/AI/R_Studio/plink.exe"
+# plink_memory   = 4000                                      # MB
 
 ########## checks
 for (f in c(paste0(geno_file, c(".bed", ".bim", ".fam")), keep_file, plink_exe)) {
