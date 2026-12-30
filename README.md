@@ -110,21 +110,122 @@ Each run saves `groups_used.txt` in the results folder, which you can copy and e
 
 ## Neanderthal segments in each sample
 
-These scripts are separate from the steps above. They use variants whose derived allele has two copies in all three Neanderthals and is rare in an African reference panel, and find runs of them in each sample.
+The scripts in `scripts/segments` make the segment results of the manuscript *Long Neanderthal segment found on chr11 in centromere region* (in preparation). They are separate from steps 1 to 8: you don't need to run those first.
 
-| File in `scripts/segments` | What it does |
-|---|---|
-| `1_segments_chr11_centromere.R` | Segments around the chromosome 11 centromere in all samples, carriers by group, and comparison with reference genomes |
-| `2_segments_all_autosomes.R` | Segments on all autosomes of the present-day genomes, ranked by length. Takes several minutes |
-| `settings_segments.R` | Dataset, reference samples and thresholds for both scripts |
-| `segment_functions.R` | Shared functions; not run on its own |
+| File in `scripts/segments` | What it does | Used in the manuscript for |
+|---|---|---|
+| `1_segments_chr11_centromere.R` | Finds segments on chromosome 11 (35–75 Mb) in all present-day and ancient samples, counts carriers by group, and compares five carriers with reference genomes | Figures 1 and 2, Table 1 |
+| `2_segments_all_autosomes.R` | Finds segments on chromosomes 1 to 22 in the present-day genomes outside the African panel, and ranks the chromosome 11 segment among them | The text on the longest segments |
+| `settings_segments.R` | Paths, reference samples and thresholds for both scripts | |
+| `segment_functions.R` | Functions shared by both scripts; not run on its own | |
 
-```r
-source("D:/AI/R_Studio/Neand_segment/scripts/segments/1_segments_chr11_centromere.R")
-source("D:/AI/R_Studio/Neand_segment/scripts/segments/2_segments_all_autosomes.R")
+### How it works
+
+1. **Derived alleles.** The chimp shows which allele is ancestral. The other one is the derived allele. Variants where the chimp has no data or two different alleles are skipped.
+2. **Informative variants.** A variant is used when all three Neanderthals have two copies of the derived allele, the African panel has at most one copy in total, and at least 20 panel genomes have data.
+3. **Score.** Along the chromosome, each informative variant raises the score if the sample has the derived allele and lowers it if not. Ancient samples with one allele per site (pseudo-haploid) get a milder penalty, because a real Neanderthal copy can be missed in them.
+4. **Segment.** A segment is kept when its score is above 10. It ends when the score falls by more than 10 from its highest point.
+5. **Centromere.** Script 1 takes the longest stretch without variants as the centromere (50.29–55.11 Mb in this dataset). A segment that starts before it and ends after it is called `spanning`.
+
+### How to run
+
+1. Check that `plink2.exe`, the dataset and `scripts/PCA/groups_RanisFinal_v02.txt` are in place. The only R package needed is `data.table`.
+2. Check the paths in `settings_segments.R`, and `script_dir` near the top of both numbered scripts.
+3. Run one script or both. Neither needs the other.
+
+   ```r
+   source("D:/AI/R_Studio/Neand_segment/scripts/segments/1_segments_chr11_centromere.R")
+   source("D:/AI/R_Studio/Neand_segment/scripts/segments/2_segments_all_autosomes.R")
+   ```
+
+Script 1 is quick. Script 2 takes several minutes. Don't run other large analyses at the same time, because PLINK can run out of memory. Running a script again replaces its earlier results.
+
+They also run from a terminal, in the `scripts/segments` folder. `out` changes the results folder, and `chr` limits script 2 to some chromosomes, which is useful for a quick test:
+
+```
+Rscript 1_segments_chr11_centromere.R out=D:/my/folder
+Rscript 2_segments_all_autosomes.R chr=11,22 out=D:/my/folder
 ```
 
-Results go to `D:/AI/R_Studio/<dataset>_chr11_segments` and `D:/AI/R_Studio/<dataset>_autosome_segments`. The scripts use the groups file in `scripts/PCA`. Script 1 has sample and population names from RanisFinal_v02 near the top; change them for another dataset. Don't run other large analyses at the same time, because PLINK can run out of memory.
+With only some chromosomes, the ranking in `summary.txt` covers just those.
+
+### Settings
+
+In `settings_segments.R`:
+
+| Setting | Value | Meaning |
+|---|---|---|
+| `geno_file` | RanisFinal_v02 | Dataset, without `.bed`, `.bim` or `.fam`; it is only read |
+| `groups_file` | `groups_RanisFinal_v02.txt` | Group and role of each population, the same file as for the PCA |
+| `plink2_exe` | `plink2.exe` | PLINK 2 program |
+| `out_root` | `D:/AI/R_Studio` | Results folders are made here |
+| `plink_memory` | 2000 | Memory for PLINK, in MB |
+| `outgroup_id` | Chimp | Sample that shows the ancestral allele |
+| `neanderthals` | Altai, Vindija 33.19, Chagyrskaya 8 | Samples that define the Neanderthal alleles |
+| `african_populations` | 11 populations | African reference panel (29 genomes in this dataset) |
+| `max_african_copies` | 1 | Derived copies allowed in the whole panel; 0 is the stricter rule |
+| `min_african_called` | 20 | Panel genomes that must have data |
+| `min_score` | 10 | Lowest score of a segment; a higher value gives fewer, surer segments |
+
+Script 1 has more settings near the top: the part of chromosome 11 that is scanned, the samples compared in `differences.csv`, and the name patterns that define the European Mesolithic group.
+
+### Results
+
+Script 1 writes to `<out_root>/RanisFinal_v02_chr11_segments`:
+
+| File | Content |
+|---|---|
+| `segments.csv` | Every segment found, one per row |
+| `carrier_groups.csv` | Individuals with the spanning segment in each group, with exact 95% intervals |
+| `differences.csv` | Percent of sites that differ between five carriers and the reference genomes, counting only sites where both are homozygous |
+| `tests.txt` | European Mesolithic against present-day Europe (Fisher's exact test), with and without the Hoëdic samples |
+
+Script 2 writes to `<out_root>/RanisFinal_v02_autosome_segments`:
+
+| File | Content |
+|---|---|
+| `segments.csv` | Every segment, longest first |
+| `summary.txt` | Where the chromosome 11 segment ranks |
+
+Main columns of the two `segments.csv` files:
+
+| Column | Meaning |
+|---|---|
+| `from`, `to` | First and last informative variant of the segment (hg19) |
+| `variants` | Informative variants with data in the segment |
+| `score` | Strength of the evidence; higher is stronger |
+| `mean_dose` | Average share of derived copies: in diploid genomes, about 0.5 fits one Neanderthal copy and about 1 fits two |
+| `diploid` | Script 1 only: `FALSE` for samples with one allele per site; don't read copy number from their `mean_dose` |
+| `length_mb` | Length in Mb, including stretches without variants |
+| `length_no_gaps_mb` | Script 2 only: length without stretches of more than 1 Mb that have no variants |
+| `type` | Script 1 only: `spanning` (both sides of the centromere), `right_part`, `left_part` or `other` |
+
+### Check your run
+
+With RanisFinal_v02 and these settings you should get:
+
+- `carrier_groups.csv`: 17 of 32 European Mesolithic individuals and 6 of 41 present-day Europeans
+- `tests.txt`: P = 0.00078, and P = 0.0057 without Hoëdic
+- Script 1, last lines in the console: 37 individuals with the spanning segment, median length 8.51 Mb
+- `summary.txt`: 153526 segments in 251 genomes; the chromosome 11 segment is the longest in all 15 of its carriers
+
+`segments.csv` of script 1 has 39 `spanning` rows, not 37, because two individuals have two genomes each (`.DG` and `.SG`). They are counted once in the group table.
+
+### Using another dataset
+
+- It must be in PLINK format with unique sample IDs, and include a chimp, the Neanderthals and an African panel.
+- Every population or sample must be in the groups file. Script 2 scans the samples with the role `axes`. The groups `Archaic human`, `Ape`, `Ancient human` and `Europe` are used by name in script 1.
+- Set the sample and population names in `settings_segments.R` and at the top of script 1. With a panel smaller than 20 genomes, lower `min_african_called`.
+- The centromere limits for `type` in script 1 and for the ranking in script 2 are hg19 positions on chromosome 11.
+
+### If it stops
+
+| Message | What to do |
+|---|---|
+| `File not found: ...` | Correct that path in `settings_segments.R` |
+| `Not in the groups file: ...` | Add those populations or samples to the groups file |
+| `Not in the dataset: ...` | Correct `outgroup_id` or `neanderthals` |
+| `PLINK 2 failed: ...` | Often not enough memory: close other programs and run again |
 
 ## On another computer
 
